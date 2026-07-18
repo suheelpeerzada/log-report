@@ -1,0 +1,17 @@
+[task]
+id = "log-report"
+name = "Parse Access Log into JSON Report"
+version = "2.0.0"
+description = "Parse an Apache-style access log into a structured JSON summary report tracking total requests, unique client IPs, and top path metrics."
+category = "data_processing_and_etl"
+estimated_time = "15m"
+
+[environment]
+dockerfile = "environment/Dockerfile"
+workspace_dir = "/app"
+
+[evaluation]
+verifier_type = "pytest"
+artifact_path = "/app/report.json"
+reward_file = "/logs/verifier/reward.txt"
+ctrf_file = "ctrf.json"
